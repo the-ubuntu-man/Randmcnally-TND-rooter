@@ -4,13 +4,14 @@ androidsu="adb shell su -c"
 
 echo -en "\x1b[1;31mWARNING:\x1b[0m this permenently modifies /system and can only be undone via reflashing system.bin\ncontinue? [Y/n] "
 read -rn1 continue
+echo
 
 if [[ "${continue,,}" != "y" ]]; then
   echo "Debloat Aborted"
   exit 1
 fi
 
-read -rsn1 -p "Connect your device via adb then press any key to continue."
+adb wait-for-device
 
 echo "remounting partitions"
 $androidsu "mount -o remount,rw /"
@@ -22,8 +23,9 @@ echo "installing com.android.launcher3 to priv-app"
 adb push "$(dirname $0)/../apps/launcher3.apk" /sdcard/Launcher3.apk
 $androidsu "mkdir /system/priv-app/Launcher3"
 $androidsu "mv /sdcard/Launcher3.apk /system/priv-app/Launcher3/"
-$androidsu "chown -R 0:0 /dev/priv-app/Launcher3"
-$androidsu "chmod 755 /dev/priv-app/Launcher3; chmod 644 /dev/priv-app/Launcher3/Launcher3.apk"
+$androidsu "chmod 755 /system/priv-app/Launcher3"
+$androidsu "chmod 644 /system/priv-app/Launcher3/Launcher3.apk"
+$androidsu "chown -R 0:0 /system/priv-app/Launcher3"
 echo "Done!"
 
 echo "deleting /system/priv-app bloatware"
@@ -35,4 +37,6 @@ echo "Debloat Finished, remounting partitions"
 $androidsu "mount -o remount,ro /"
 $androidsu "mount -o remount,ro /system"
 $androidsu "mount -o remount,ro /vendor"
-echo "Finished!"
+echo "Finished! Rebooting"
+sleep 0.25
+adb reboot

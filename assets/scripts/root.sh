@@ -1,11 +1,8 @@
 #!/bin/bash
-echo "Plug in your adb device then press any key to continue..."
-read -rsn1
-
-adb devices
-
-echo "Please authorize your device if not already then press any key to continue..."
-read -rsn1
+echo "Are you sure you want to root your device this is very hard to undo"
+read -rsn1 -p "Press any key to coninue CTRL+C to cancel"
+echo "This process will leave the device to take about 30s - 2m to boot each time I haven't fixed this yet"
+adb wait-for-device
 
 echo "Rebooting to bootloader if you TND doesn't enter BL mode turn it off and power it on while holding volume down, then select fastboot/bootloader"
 adb reboot bootloader
@@ -29,14 +26,15 @@ mkdir backup 2>/dev/null
 ./mtkclient-executor.sh reset
 
 echo "Please unplug the usb cord and then turn the device on, once the device is on and unlocked continue (REMEBER TO RE-ENABLE ADB DEBUGGING)..."
-read -rsn1
+
+adb wait-for-device
 
 echo "Installing and launching magisk via ADB"
 adb install assets/apps/magisk_22000.apk
 adb install assets/apps/magisk_26400.apk 2>/dev/null
 echo "Sending boot.img"
 adb push backup/boot.bin /sdcard/boot.img
-echo "Done, now open magisk and patch the boot.bin. when done type the code after magisk_patched-26400_<code>.img. boot.bin is not on sdcard but infact on Internal Storage"
+echo "Done, now open magisk and patch the boot.bin. when done type the code after magisk_patched-26400_<code>.img. boot.bin is not on the sdcard its on Internal Storage"
 read -p "Code: " code
 
 cd mtkclient
@@ -47,7 +45,9 @@ adb reboot bootloader
 
 fastboot flash boot "magisk_patched-26400_$code.img"
 fastboot reboot
-
 cd ..
+
+echo "... Setting Flags ..."
+adb shell su -c "setprop persist.root.rooted 1"
 
 echo "Rooted!"
