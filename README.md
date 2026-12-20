@@ -2,7 +2,7 @@
 
 An automated Linux shell toolset for unlocking and rooting the **Rand McNally TND Tablet** commercial GPS tablet using MediaTek BROM mode and `mtkclient`.
 
-> **Disclaimer:** Modifying system partitions and unlocking bootloaders carries inherent risks. Always back up your stock `boot`, `vbmeta`, and `recovery` images before flashing. Use this tool at your own risk. Additionally this tool will not turn on OEM Unlocking and this was only tested on the TND750. Sorry if OEM Unlocking is stuck off on your model but this script simply can't achieve that.
+> **Disclaimer:** Modifying system partitions and unlocking bootloaders carries inherent risks. Always back up your stock `boot`, `vbmeta`, and `recovery` images before flashing. Use this tool at your own risk. This tool will not turn on OEM Unlocking and this was only tested on the TND750. Sorry if OEM Unlocking is stuck off on your model but this script can't achieve that.
 
 ---
 
@@ -12,10 +12,8 @@ The Rand McNally TND Tablet runs a locked-down build of Android 8.1 on a MediaTe
 
 ## Repository Structure
 
-* **`setup-venv.sh`** – Configures the required Python virtual environment and installs dependencies for `mtkclient`.
-* **`mtkclient-executor.sh`** – Handles low-level MediaTek BROM communication, partition dumping, and flashing operations.
 * **`main.sh`** – The primary entry point that guides you through the setup and rooting workflow.
-* **`assets/`** – Supporting files and resources used during the rooting process.
+* **`assets/apps`** – Apps Used For Rooting And Debloating.
 
 ---
 
@@ -33,13 +31,13 @@ The Rand McNally TND Tablet runs a locked-down build of Android 8.1 on a MediaTe
 
 ### 1. Clone the Repository
 ```bash
-git clone https://github.com
+git clone https://github.com/the-ubuntu-man/Randmcnally-TND-rooter.git
 cd Randmcnally-TND-rooter
 ```
 
 ### 2. Make Scripts Executable
 ```bash
-chmod +x main.sh setup-venv.sh mtkclient-executor.sh
+chmod +x main.sh
 ```
 
 ### 3. Run the Rooter (as root user)
@@ -49,8 +47,8 @@ chmod +x main.sh setup-venv.sh mtkclient-executor.sh
 
 ### 4. Enter MediaTek BROM Mode
 1. Power off the **TND** completely.
-2. [Insert your exact steps here — e.g., Hold the Power + Volume button while plugging in the USB cable].
-3. Wait for `mtkclient` to detect the MediaTek preloader/BROM port and complete the automated process.
+2. Wait for `mtkclient` to detect the MediaTek preloader/BROM port and complete the automated process.
+>> Sometimes your device might have a button combination to enter brom mode
 
 ---
 
@@ -70,6 +68,9 @@ and then
 
 on the lower system the second adb fails leaving it with the suported magisk v22.0
 on the higher systems the second adb succeeds leaving it with magisk v26.4
+
+December 19 2026
+Fixed boot problem reducing boot time by multiple minutes and used a more effecient system to detect root
 
 ## Credits
 
